@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OLA Web Creator | Bespoke Websites & Business Systems</title>
+<meta name="description" content="Professional web design, e-commerce solutions, and the Flex business management system in Lagos, Nigeria.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #d4af37;
+    --gold-hover: #e5c158;
+    --bg-dark: #070707;
+    --bg-card: #111111;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --text-main: #ffffff;
+    --text-muted: #a3a3a3;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { text-decoration: none; color: inherit; }
+
+  /* Header */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(7, 7, 7, 0.85);
+    backdrop-filter: blur(14px);
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .logo {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    z-index: 102;
+  }
+  .logo span { color: var(--gold); font-weight: 400; }
+
+  nav { display: flex; gap: 32px; font-size: 14px; font-weight: 500; color: var(--text-muted); }
+  nav a { transition: color 0.25s ease; }
+  nav a:hover { color: var(--text-main); }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  /* Hamburger Menu Button */
+  .menu-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    padding: 8px 10px;
+    cursor: pointer;
+    z-index: 102;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .menu-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--gold);
+    transition: all 0.3s ease;
+  }
+  .menu-toggle.open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .menu-toggle.open span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle.open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* Mobile Navigation Drawer */
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(7, 7, 7, 0.98);
+    backdrop-filter: blur(18px);
+    padding: 90px 6% 36px;
+    flex-direction: column;
+    gap: 20px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    z-index: 99;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+  }
+  .mobile-nav.active {
+    display: flex;
+  }
+  .mobile-nav a {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text-main);
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-subtle);
+    transition: color 0.2s ease;
+  }
+  .mobile-nav a:last-child {
+    border-bottom: none;
+  }
+  .mobile-nav a:hover {
+    color: var(--gold);
+  }
+
+  /* Buttons */
+  .btn, .btn-outline {
+    padding: 14px 28px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-block;
+    transition: all 0.25s ease;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+  }
+
+  .btn {
+    background: var(--gold);
+    color: #000;
+    border: 1px solid var(--gold);
+  }
+  .btn:hover { background: var(--gold-hover); transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* Hero Section with Background Image */
+  .hero {
+    min-height: 100vh;
+    padding: 150px 6% 100px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background: 
+      linear-gradient(105deg, rgba(7, 7, 7, 0.94) 30%, rgba(7, 7, 7, 0.65) 100%),
+      url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1800&q=85') center/cover fixed;
+  }
+
+  .hero-content { max-width: 720px; }
+
+  .badge {
+    color: var(--gold);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    background: rgba(212, 175, 55, 0.08);
+    padding: 7px 16px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    font-size: clamp(38px, 6vw, 68px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+    margin-bottom: 24px;
+  }
+  h1 span { color: var(--gold); }
+
+  .hero p {
+    color: #d4d4d4;
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.75;
+    margin-bottom: 36px;
+    max-width: 580px;
+  }
+
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  /* Sections */
+  section { padding: 100px 6%; }
+
+  .section-header { margin-bottom: 50px; max-width: 650px; }
+  .section-label {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  h2 {
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    margin-bottom: 14px;
+  }
+  h2 span { color: var(--gold); }
+
+  .sub { color: var(--text-muted); font-size: 16px; line-height: 1.7; }
+
+  /* Grids & Cards */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(212, 175, 55, 0.35);
+  }
+
+  .card-img-wrap {
+    overflow: hidden;
+    height: 220px;
+  }
+  .card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  .card:hover img { transform: scale(1.05); }
+
+  .card-body {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+  .card-body h3 { font-size: 20px; font-weight: 600; margin-bottom: 10px; }
+  .card-body p { color: var(--text-muted); font-size: 15px; line-height: 1.65; margin-bottom: 20px; flex-grow: 1; }
+
+  .card-link {
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .card-link:hover { text-decoration: underline; }
+
+  /* Flex System Section with Background Image */
+  .flex-section {
+    background: 
+      linear-gradient(90deg, rgba(7, 7, 7, 0.96) 45%, rgba(7, 7, 7, 0.78) 100%),
+      url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1600&q=80') center/cover fixed;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .flex-box {
+    max-width: 720px;
+    background: rgba(17, 17, 17, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 16px;
+    padding: 48px;
+  }
+
+  .flex-list {
+    list-style: none;
+    margin: 28px 0 36px;
+    display: grid;
+    gap: 14px;
+  }
+  .flex-list li {
+    color: #e5e5e5;
+    font-size: 15px;
+    padding-left: 26px;
+    position: relative;
+  }
+  .flex-list li::before {
+    content: "✓";
+    color: var(--gold);
+    font-weight: 800;
+    position: absolute;
+    left: 0;
+  }
+
+  /* Pricing Cards */
+  .price-card {
+    padding: 36px 32px;
+    justify-content: space-between;
+  }
+  .price-card.featured {
+    border-color: var(--gold);
+    background: linear-gradient(180deg, #16140c 0%, #111111 100%);
+  }
+  .price {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--gold);
+    margin: 12px 0 18px;
+    letter-spacing: -0.5px;
+  }
+  .price-features {
+    list-style: none;
+    margin: 20px 0 30px;
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 20px;
+    display: grid;
+    gap: 12px;
+    font-size: 14px;
+    color: #d4d4d4;
+  }
+
+  /* Contact Section with Background Image */
+  .contact-section {
+    background: 
+      linear-gradient(180deg, rgba(7, 7, 7, 0.92) 0%, rgba(7, 7, 7, 0.97) 100%),
+      url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600&q=80') center/cover fixed;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .contact-form {
+    background: rgba(17, 17, 17, 0.9);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 40px;
+  }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: #d4d4d4;
+    margin-bottom: 6px;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    background: #0a0a0a;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s ease;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+  }
+
+  /* Footer */
+  footer {
+    padding: 40px 6%;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  /* Floating WhatsApp Button */
+  .wa {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    background: #25d366;
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 14px;
+    z-index: 90;
+    box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+    transition: transform 0.2s ease;
+  }
+  .wa:hover { transform: translateY(-3px); }
+
+  @media (max-width: 850px) {
+    nav { display: none; }
+    .header-actions .btn { display: none; }
+    .menu-toggle { display: flex; }
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .flex-box, .contact-form { padding: 30px 24px; }
+    .hero, .flex-section, .contact-section { background-attachment: scroll; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">OLA <span>WEB CREATOR</span></div>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#work">Portfolio</a>
+    <a href="#flex">Flex System</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn" href="https://wa.me/2348101607283?text=Hello%20OLA%2C%20I%20would%20like%20to%20discuss%20a%20website%20project." target="_blank">Start a Project</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#services" class="mobile-link">Services</a>
+  <a href="#work" class="mobile-link">Portfolio</a>
+  <a href="#flex" class="mobile-link">Flex System</a>
+  <a href="#pricing" class="mobile-link">Pricing</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+</div>
+
+<div class="hero">
+  <div class="hero-content">
+    <span class="badge">Lagos • Web Design • E-Commerce • Flex</span>
+    <h1>Your Business Deserves a Website That <span>Converts.</span></h1>
+    <p>I design and develop fast, mobile-first websites and online stores for growing Nigerian brands—seamlessly integrated with WhatsApp to turn visitors into paying customers.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#pricing">View Packages</a>
+      <a class="btn-outline" href="#work">Explore Portfolio</a>
+    </div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="section-header">
+    <span class="section-label">Expertise</span>
+    <h2>Digital Solutions Built for <span>Growth</span></h2>
+    <p class="sub">Straightforward, reliable web infrastructure tailored to how modern businesses actually operate and sell.</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=900&q=80" alt="Business Websites">
+      </div>
+      <div class="card-body">
+        <h3>Corporate & Business Websites</h3>
+        <p>Polished, credible online homes for service brands, restaurants, salons, clinics, and established companies.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900&q=80" alt="Online Shops">
+      </div>
+      <div class="card-body">
+        <h3>E-Commerce & Online Stores</h3>
+        <p>Structured product catalogs with clear pricing and photography, connected directly to WhatsApp for frictionless ordering.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&q=80" alt="Flex Business System">
+      </div>
+      <div class="card-body">
+        <h3>Flex Business System</h3>
+        <p>A dedicated management layer featuring an owner dashboard, effortless product updates, customer replies, and daily reports.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work" style="background: #0b0b0b; border-top: 1px solid var(--border-subtle);">
+  <div class="section-header">
+    <span class="section-label">Portfolio</span>
+    <h2>Selected <span>Work</span></h2>
+    <p class="sub">Real-world websites engineered to elevate brand perception and drive customer inquiries.</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=900&q=80" alt="JJ Enterprises">
+      </div>
+      <div class="card-body">
+        <h3>JJ Enterprises</h3>
+        <p>A modern fashion and retail showcase featuring organized product collections and instant WhatsApp checkout.</p>
+        <a class="card-link" href="https://jj-enterprises.netlify.app" target="_blank">Visit Live Website &rarr;</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=900&q=80" alt="DALU CUT">
+      </div>
+      <div class="card-body">
+        <h3>DALU CUT</h3>
+        <p>An upscale grooming studio website showcasing service menus, transparent pricing, gallery highlights, and direct booking.</p>
+        <a class="card-link" href="#contact">Request Similar Design &rarr;</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&q=80" alt="Next Project">
+      </div>
+      <div class="card-body">
+        <h3>Your Brand Next</h3>
+        <p>Ready to upgrade your online presence? Share your business goals and brand assets, and we will build your launch plan.</p>
+        <a class="card-link" href="#contact">Start Your Project &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="flex" class="flex-section">
+  <div class="flex-box">
+    <span class="section-label">Business Automation</span>
+    <h2>Meet <span>Flex</span></h2>
+    <p class="sub">Flex acts as your digital operations assistant—keeping your catalog updated and your business running smoothly, even during your busiest hours.</p>
+    <ul class="flex-list">
+      <li>Update products and inventory directly from photos and prices</li>
+      <li>Automated responses to common customer inquiries</li>
+      <li>Private, real-time owner dashboard</li>
+      <li>Automated daily executive summary delivered by 10:00 AM</li>
+      <li>Clear visibility into top-selling items and remaining stock</li>
+    </ul>
+    <a class="btn" href="https://wa.me/2348101607283?text=Hello%20OLA%2C%20I%20would%20like%20to%20learn%20more%20about%20the%20Flex%20business%20system." target="_blank">Inquire About Flex</a>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="section-header">
+    <span class="section-label">Investment</span>
+    <h2>Transparent <span>Pricing</span></h2>
+    <p class="sub">Flexible packages designed to scale with your business. Final quotes are tailored to your specific scope.</p>
+  </div>
+  <div class="grid">
+    <div class="card price-card">
+      <div>
+        <h3>Starter Website</h3>
+        <p class="price">From ₦20,000</p>
+        <p style="color: var(--text-muted); font-size: 14px;">Ideal for service businesses establishing a credible online presence.</p>
+        <ul class="price-features">
+          <li>Home, Services & Gallery sections</li>
+          <li>Mobile-responsive design</li>
+          <li>Direct WhatsApp integration</li>
+          <li>Fast loading performance</li>
+        </ul>
+      </div>
+      <a class="btn-outline" style="text-align: center;" href="#contact">Select Starter</a>
+    </div>
+
+    <div class="card price-card featured">
+      <div>
+        <h3>Online Shop</h3>
+        <p class="price">From ₦50,000</p>
+        <p style="color: var(--text-muted); font-size: 14px;">Built for retail brands ready to showcase products and take orders online.</p>
+        <ul class="price-features">
+          <li>Structured product categories & pricing</li>
+          <li>High-resolution image galleries</li>
+          <li>One-click WhatsApp order routing</li>
+          <li>Mobile-first shopping experience</li>
+        </ul>
+      </div>
+      <a class="btn" style="text-align: center;" href="#contact">Select Online Shop</a>
+    </div>
+
+    <div class="card price-card">
+      <div>
+        <h3>Website + Flex</h3>
+        <p class="price">Custom Quote</p>
+        <p style="color: var(--text-muted); font-size: 14px;">A complete digital ecosystem for hands-off management and daily insights.</p>
+        <ul class="price-features">
+          <li>Full custom website or online store</li>
+          <li>Private Flex owner dashboard</li>
+          <li>Instant product & price updates</li>
+          <li>Automated daily 10:00 AM reports</li>
+        </ul>
+      </div>
+      <a class="btn-outline" style="text-align: center;" href="#contact">Request Custom Quote</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-section">
+  <div class="contact-grid">
+    <div>
+      <span class="section-label">Get in Touch</span>
+      <h2>Start Your <span>Project</span></h2>
+      <p class="sub">Complete the brief form and it will open WhatsApp with your project details pre-filled for a quick consultation.</p>
+      <div style="margin-top: 32px; color: #d4d4d4; font-size: 15px; line-height: 2;">
+        <div><strong style="color: var(--gold);">Location:</strong> Lagos, Nigeria</div>
+        <div><strong style="color: var(--gold);">WhatsApp:</strong> +234 810 160 7283</div>
+        <div><strong style="color: var(--gold);">Availability:</strong> Accepting new client projects</div>
+      </div>
+    </div>
+
+    <form class="contact-form" onsubmit="sendWA(event)">
+      <label for="name">Full Name</label>
+      <input id="name" required placeholder="e.g., Tunde Adeyemi">
+
+      <label for="business">Business Name</label>
+      <input id="business" required placeholder="e.g., Lagos Luxe Apparel">
+
+      <label for="need">Service Required</label>
+      <select id="need">
+        <option>Business Website</option>
+        <option>Online Shop</option>
+        <option>Website + Flex System</option>
+      </select>
+
+      <label for="msg">Project Details</label>
+      <textarea id="msg" rows="4" placeholder="Briefly describe your business and what you would like to achieve..."></textarea>
+
+      <button type="submit" class="btn" style="width: 100%; font-size: 15px;">Continue to WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div>&copy; 2026 OLA Web Creator. All rights reserved.</div>
+  <div>Lagos, Nigeria &bull; Websites That Convert</div>
+</footer>
+
+<a class="wa" href="https://wa.me/2348101607283" target="_blank">Chat on WhatsApp</a>
+
+<script>
+const menuToggle = document.getElementById('menuToggle');
+const mobileNav = document.getElementById('mobileNav');
+const mobileLinks = document.querySelectorAll('.mobile-link');
+
+menuToggle.addEventListener('click', () => {
+  menuToggle.classList.toggle('open');
+  mobileNav.classList.toggle('active');
+});
+
+mobileLinks.forEach(link => {
+  link.addEventListener('click', () => {
+    menuToggle.classList.remove('open');
+    mobileNav.classList.remove('active');
+  });
+});
+
+function sendWA(e) {
+  e.preventDefault();
+  const name = document.getElementById('name').value;
+  const business = document.getElementById('business').value;
+  const need = document.getElementById('need').value;
+  const msg = document.getElementById('msg').value;
+  const text = `Hello OLA, my name is ${name}. I represent ${business}, and I am interested in a ${need}.\n\nDetails: ${msg}`;
+  window.open('https://wa.me/2348101607283?text=' + encodeURIComponent(text), '_blank');
+}
+</script>
+</body>
+</html>
+
